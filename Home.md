@@ -40,3 +40,5 @@ The summary gave us a couple of useful metrics to determine how well the linear 
 
 ## Methods
 In order to implement Gaussian Processes, we used the MATLAB function `fitgrp` with two different kernels. The first kernel used was the squared exponential kernel. The second kernel used was a Matern Kernel with parameter 3/2. These kernels were chosen because they are somewhat different to each other and are already default functions within the MATLAB function. 10 fold cross validation was then run on both results using the `crossval` function. 
+
+##Results
