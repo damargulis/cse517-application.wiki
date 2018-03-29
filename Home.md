@@ -39,8 +39,49 @@ The summary gave us a couple of useful metrics to determine how well the linear 
 # Milestone 2: Gaussian Process
 
 ## Methods
-In order to implement Gaussian Processes, we used the MATLAB library GPML. The library's main function, `gp`, can be used to train Gaussian processes. The two kernels used were a Squared Exponential kernel and a Matern Kernel. These kernels were chosen for how different they are in calculation. Using `gp`, we were able to minimize the negative log predictive density through iteration with different kernel hyperparameters. For our calculations, it was necessary to reduce the number of the instances in the data from about 36 thousand to 10 thousand.
+In order to implement Gaussian Processes, we used the MATLAB library GPML. The library's main function, `gp`, can be used to train Gaussian processes. The two kernels used were a Squared Exponential kernel and a Matern Kernel. These kernels were chosen for how different they are in calculation. Using `gp`, we were able to minimize the negative log predictive density through iteration with different kernel hyperparameters. For our calculations, it was necessary to reduce the number of the instances in the data from about 36 thousand to 10 thousand. On top of that, we used two different kernels in Weka in order to take a look at a different error measure. The two kernels used in the Weka test were a Polynomial Squared Kernel and an RBF kernel. 
 
 ##Results
+For the squared exponential kernel, the best hyperparameters we found resulted in a negative log predictive density of 1216. The Matern kernel resulted in the exact same value. As far as I can tell, this value is not very good and tells us that we have not yet found a good model for how many shares a certain article will get. 
 
-For the squared exponential kernel, the best hyperparameters we found resulted in a negative log predictive density of 1216. 
+For Weka: 
+
+***
+Kernel used:
+  Poly Kernel: K(x,y) = <x,y>^2.0
+
+=== Summary ===
+
+Correlation coefficient                  0.0708
+
+Mean absolute error                   2901.893 
+
+Root mean squared error               5216.938 
+
+Relative absolute error                134.2117 %
+
+Root relative squared error            114.9526 %
+
+Total Number of Instances             2500     
+
+***
+Compared to Linear Regression, this model had a better correlation coefficient and mean error. We believe that this means this specific Gaussian Process model is a better predictor than the linear regression model. 
+
+***
+Kernel used:
+  RBF kernel: K(x,y) = e^-(0.01* <x-y,x-y>^2)
+=== Summary ===
+
+Correlation coefficient                  0.1383
+
+Mean absolute error                   2094.9102
+
+Root mean squared error               4494.1051
+
+Relative absolute error                 96.889  %
+
+Root relative squared error             99.0254 %
+
+Total Number of Instances             2500   
+***
+The RBF kernel was the best model of the bunch so far, almost doubling the correlation coefficient of the Polynomial kernel and improving on every error measure listed in the summary. That being said, these errors are still very large for our data set. It still seems that Gaussian processes may not be the best method for determining the number of shares on an online article. The same issues still hold, with a few important gigantic outlier articles causing making it difficult for the prediction of other articles with normal share values.
