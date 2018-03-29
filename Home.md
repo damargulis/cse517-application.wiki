@@ -39,6 +39,8 @@ The summary gave us a couple of useful metrics to determine how well the linear 
 # Milestone 2: Gaussian Process
 
 ## Methods
-In order to implement Gaussian Processes, we used the MATLAB function `fitgrp` with two different kernels. The first kernel used was the squared exponential kernel. The second kernel used was a Matern Kernel with parameter 3/2. These kernels were chosen because they are somewhat different to each other and are already default functions within the MATLAB function. 10 fold cross validation was then run on both results using the `crossval` function. 
+In order to implement Gaussian Processes, we used the MATLAB library GPML. The library's main function, `gp`, can be used to train Gaussian processes. The two kernels used were a Squared Exponential kernel and a Matern Kernel. These kernels were chosen for how different they are in calculation. Using `gp`, we were able to minimize the negative log predictive density through iteration with different kernel hyperparameters. For our calculations, it was necessary to reduce the number of the instances in the data from about 36 thousand to 10 thousand.
 
 ##Results
+
+For the squared exponential kernel, the best hyperparameters we found resulted in a negative log predictive density of 1216. 
