@@ -35,3 +35,8 @@ Total Number of Instances: 39644
 
 ## Analysis
 The summary gave us a couple of useful metrics to determine how well the linear regression estimated how many shares a certain article got. From the correlation coefficient, we see that it was not very good. The model's line had a slight positive correlation with the data, but it was not strong at all. We also see a mean absolute error of 3090 shares, which is about equal to the mean value of shares. Based on the mean errors and error percentages, it may seem that the linear regression is very inaccurate, which is true. However, this may be because linear regression is not well suited for this kind of data set. It is very difficult to predict what articles will have the most shares because there are many more variables at play than the 60 that are recorded. On top of that, there is a very large variance in the data. The mean number of shares an article receives is 3395, but the standard deviation is 11,626. Some of the most viral articles get as many as 843,000 shares. These viral articles are rare and add to the error of the model, but cannot be discounted as they are the most important points in our analysis. In conclusion, linear regression is most likely not the best method to model this data. 
+
+# Milestone 2: Gaussian Process
+
+## Methods
+In order to implement Gaussian Processes, we used the MATLAB function `fitgrp` with two different kernels. The first kernel used was the squared exponential kernel. The second kernel used was a Matern Kernel with parameter 3/2. These kernels were chosen because they are somewhat different to each other and are already default functions within the MATLAB function. 10 fold cross validation was then run on both results using the `crossval` function. 
