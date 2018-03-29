@@ -18,7 +18,8 @@ Run analysis with `python3 analysis.py`
 
 Additionally, we used the linear regression function in Weka to compare and confirm our results. 
 
-## Results:
+## Results
+
 === Summary ===
 
 Correlation coefficient: 0.0437
@@ -41,7 +42,7 @@ The summary gave us a couple of useful metrics to determine how well the linear 
 ## Methods
 In order to implement Gaussian Processes, we used the MATLAB library GPML. The library's main function, `gp`, can be used to train Gaussian processes. The two kernels used were a Squared Exponential kernel and a Matern Kernel. These kernels were chosen for how different they are in calculation. Using `gp`, we were able to minimize the negative log predictive density through iteration with different kernel hyperparameters. For our calculations, it was necessary to reduce the number of the instances in the data from about 36 thousand to 10 thousand. On top of that, we used two different kernels in Weka in order to take a look at a different error measure. The two kernels used in the Weka test were a Polynomial Squared Kernel and an RBF kernel. 
 
-##Results
+## Results
 For the squared exponential kernel, the best hyperparameters we found resulted in a negative log predictive density of 1216. The Matern kernel resulted in the exact same value. As far as I can tell, this value is not very good and tells us that we have not yet found a good model for how many shares a certain article will get. 
 
 For Weka: 
