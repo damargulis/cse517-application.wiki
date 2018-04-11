@@ -86,3 +86,7 @@ Root relative squared error             99.0254 %
 Total Number of Instances             2500   
 ***
 The RBF kernel was the best model of the bunch so far, almost doubling the correlation coefficient of the Polynomial kernel and improving on every error measure listed in the summary. That being said, these errors are still very large for our data set. It still seems that Gaussian processes may not be the best method for determining the number of shares on an online article. The same issues still hold, with a few important gigantic outlier articles causing making it difficult for the prediction of other articles with normal share values.
+
+# Milestone 3: PCA
+
+ 
