@@ -109,3 +109,20 @@ Root relative squared error            101.7559 %
 
 Total Number of Instances             2500     
  
+Kernel used:
+  RBF kernel: K(x,y) = e^-(0.01* <x-y,x-y>^2)
+
+=== Summary ===
+
+Correlation coefficient                  0.1373
+
+Mean absolute error                   2110.5391
+
+Root mean squared error               4500.062 
+
+Relative absolute error                 97.6118 %
+
+Root relative squared error             99.1566 %
+
+Total Number of Instances             2500     
+
