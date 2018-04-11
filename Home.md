@@ -89,4 +89,23 @@ The RBF kernel was the best model of the bunch so far, almost doubling the corre
 
 # Milestone 3: PCA
 
+
+## Results 
+
+Kernel used:
+  Poly Kernel: K(x,y) = <x,y>^2.0
+
+=== Summary ===
+
+Correlation coefficient                  0.1125
+
+Mean absolute error                   2239.5735
+
+Root mean squared error               4618.0254
+
+Relative absolute error                103.5796 %
+
+Root relative squared error            101.7559 %
+
+Total Number of Instances             2500     
  
