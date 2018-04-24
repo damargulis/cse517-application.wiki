@@ -92,6 +92,9 @@ The RBF kernel was the best model of the bunch so far, almost doubling the corre
 
 ## Results 
 
+Data Visualization:
+![](https://github.com/damargulis/cse517-application/blob/master/milestone_3/pca.png)
+
 Kernel used:
   Poly Kernel: K(x,y) = <x,y>^2.0
 
@@ -125,4 +128,5 @@ Relative absolute error                 97.6118 %
 Root relative squared error             99.1566 %
 
 Total Number of Instances             2500     
+
 
