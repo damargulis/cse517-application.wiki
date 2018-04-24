@@ -95,6 +95,9 @@ The RBF kernel was the best model of the bunch so far, almost doubling the corre
 Data Visualization:
 ![](https://github.com/damargulis/cse517-application/blob/master/milestone_3/pca.png)
 
+See [here](https://github.com/damargulis/cse517-application/blob/master/milestone_3/pca_linear.csv) for results when using the transformed data for linear regression.
+
+Used with Gaussian Processes:
 Kernel used:
   Poly Kernel: K(x,y) = <x,y>^2.0
 
@@ -128,5 +131,9 @@ Relative absolute error                 97.6118 %
 Root relative squared error             99.1566 %
 
 Total Number of Instances             2500     
+*****
+
+Based on the visual, PCA seems to do a fairly good job of grouping the articles into distinctive groups.  However, these groups do not appear to be heavily correlated with the target labels.  The articles that failed to go viral are mostly successfully grouped together, but many of the viral articles are also placed in similar locations.  When used with a linear classifier, the transformed dataset performed even worse than the original dataset.  For Gaussian processes however, PCA seems to have helped.  Specifically for the poly kernel, error measures constantly dropped.  When using the RBF kernel, the results did not change drastically in either direction.  With or without dimensionality reduction, using Gaussian processes with the RBF kernel remains the best model tried yet for this dataset.  
+
 
 
