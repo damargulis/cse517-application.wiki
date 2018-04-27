@@ -97,6 +97,9 @@ Data Visualization:
 
 See [here](https://github.com/damargulis/cse517-application/blob/master/milestone_3/pca_linear.csv) for results when using the transformed data for linear regression.
 
+
+For the following results, the Gaussian Processes were fed into the same Gaussian Processes method in Weka after filtering with PCA. After PCA, the eigenvectors accounted for 95% of the data. 
+
 Used with Gaussian Processes:
 Kernel used:
   Poly Kernel: K(x,y) = <x,y>^2.0
