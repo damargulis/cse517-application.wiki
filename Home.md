@@ -138,5 +138,18 @@ Total Number of Instances             2500
 
 Based on the visual, PCA seems to do a fairly good job of grouping the articles into distinctive groups.  However, these groups do not appear to be heavily correlated with the target labels.  The articles that failed to go viral are mostly successfully grouped together, but many of the viral articles are also placed in similar locations.  When used with a linear classifier, the transformed dataset performed even worse than the original dataset.  For Gaussian processes however, PCA seems to have helped.  Specifically for the poly kernel, error measures constantly dropped.  When using the RBF kernel, the results did not change drastically in either direction.  With or without dimensionality reduction, using Gaussian processes with the RBF kernel remains the best model tried yet for this dataset.  
 
+# Milestone 4: Final Comparison
 
+Using the same methods as before we re-ran each milestone to get the results below:
 
+|                             | Linear Regression |  GP Poly  |  GP RBF  |   PC LR   |  PC Poly |  PC RBF  |
+|:---------------------------:|:-----------------:|:---------:|:--------:|:---------:|:--------:|:--------:|
+| Correlation Coefficient     |            0.0437 |    0.0708 |   0.1383 |    0.0118 |    0.146 |    0.122 |
+| Mean Absolute Error         |           3089.63 |   2901.89 |  2094.91 |   3162.40 |  2129.41 |  2137.15 |
+| Root Mean Squared Error     |          12587.43 |   5216.94 |  4494.89 |  16293.87 |  4489.72 |  4512.55 |
+| Relative Absolute Error     |          96.3856% | 134.2117% |  96.889% |  98.6557% | 98.4847% | 98.8426% |
+| Root Relative Squared Error |         108.2606% | 114.9526% | 99.0254% | 140.1384% | 98.9289% | 99.4319% |
+
+For the principal components, we reduced the data to 50%, which resulted in 10 features from the original 60. 
+
+The results are mainly the same as in the original run. 
