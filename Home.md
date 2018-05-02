@@ -152,4 +152,6 @@ Using the same methods as before we re-ran each milestone to get the results bel
 
 For the principal components, we reduced the data to 50%, which resulted in 10 features from the original 60. 
 
-The results are mainly the same as in the original run. 
+The results are mainly the same as in the original run. Linear regression is still the worst method, even with the Principal Components, which made it markedly worse. It seems that there is enough noise and variability within the data set that it's not linearly separable. 
+
+The two Gaussian Process Kernels gave the same results as well. The Poly Kernel was better than the Linear Regression, but the RBF Kernel was twice as good by our correlation coefficient metric. The main change we see with the 50% data loss as opposed to the 5% loss from Milestone 3 is that the poly Kernel with principal components is now the best result we have. The RBF Kernel decreased in quality with less of the data, but the Poly Kernel did a lot better. These results are not extremely surprising. It makes sense that the reduction in data would help the Poly Kernel and hurt the RBF Kernel, as the Poly Kernel is not as flexible and is more sensitive to noise. The RBF Kernel is more flexible and was able to account for noisy data, so it makes sense that performance would drop with less data to train the model on. 
